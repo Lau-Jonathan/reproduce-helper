@@ -40,9 +40,9 @@ dev = ["pytest>=7.0", "pytest-cov", "ruff", "mypy"]
 reproduce = "reproduce_helper.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/liuyuchen0322/reproduce-helper"
-Repository = "https://github.com/liuyuchen0322/reproduce-helper"
-Issues = "https://github.com/liuyuchen0322/reproduce-helper/issues"
+Homepage = "https://github.com/R1pples/reproduce-helper"
+Repository = "https://github.com/R1pples/reproduce-helper"
+Issues = "https://github.com/R1pples/reproduce-helper/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
