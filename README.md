@@ -413,7 +413,7 @@ Not yet via config file, but the `known_combos.yaml` data file is easily extenda
 ## Testing
 
 ```bash
-git clone https://github.com/R1pples/reproduce-helper
+git clone https://github.com/Lau-Jonathan/reproduce-helper
 cd reproduce-helper
 pip install -e ".[dev]"
 pytest
