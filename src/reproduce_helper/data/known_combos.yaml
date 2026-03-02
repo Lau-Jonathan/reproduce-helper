@@ -1,0 +1,162 @@
+# Known-Good Combos Database
+# Verified package version combinations for CUDA extension packages.
+# These combos bypass SAT solving — if a project matches, use as-is.
+#
+# Fields:
+#   torch: PyTorch version
+#   cuda: CUDA toolkit version tag (e.g. "cu121", "cu118")
+#   python: list of compatible Python minor versions
+#   packages: dict of package → version (or "from_source")
+#   notes: human-readable context
+
+combos:
+
+  # ── Flash-Attention 2.x ─────────────────────────────────────
+  - name: "flash-attn-2.7.3-torch2.5-cu124"
+    torch: "2.5.1"
+    cuda: "cu124"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      flash-attn: "2.7.3"
+      torch: "2.5.1"
+      triton: "3.1.0"
+    install_notes: "pip install flash-attn==2.7.3 --no-build-isolation"
+    notes: "Official pre-built wheel on PyPI"
+
+  - name: "flash-attn-2.7.3-torch2.5-cu121"
+    torch: "2.5.1"
+    cuda: "cu121"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      flash-attn: "2.7.3"
+      torch: "2.5.1"
+      triton: "3.1.0"
+    install_notes: "pip install flash-attn==2.7.3 --no-build-isolation"
+
+  - name: "flash-attn-2.6.3-torch2.4-cu121"
+    torch: "2.4.0"
+    cuda: "cu121"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      flash-attn: "2.6.3"
+      torch: "2.4.0"
+    install_notes: "pip install flash-attn==2.6.3 --no-build-isolation"
+
+  - name: "flash-attn-2.5.9-torch2.3-cu121"
+    torch: "2.3.0"
+    cuda: "cu121"
+    python: ["3.10", "3.11"]
+    packages:
+      flash-attn: "2.5.9"
+      torch: "2.3.0"
+    install_notes: "pip install flash-attn==2.5.9 --no-build-isolation"
+
+  - name: "flash-attn-2.3.6-torch2.1-cu121"
+    torch: "2.1.0"
+    cuda: "cu121"
+    python: ["3.10", "3.11"]
+    packages:
+      flash-attn: "2.3.6"
+      torch: "2.1.0"
+    install_notes: "pip install flash-attn==2.3.6 --no-build-isolation"
+
+  # ── Mamba SSM ───────────────────────────────────────────────
+  - name: "mamba-ssm-2.2.4-torch2.5-cu121"
+    torch: "2.5.1"
+    cuda: "cu121"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      mamba-ssm: "2.2.4"
+      causal-conv1d: "1.5.0"
+      torch: "2.5.1"
+    install_notes: "pip install mamba-ssm==2.2.4 causal-conv1d==1.5.0"
+    notes: "Requires causal-conv1d as co-dependency"
+
+  - name: "mamba-ssm-2.2.4-torch2.5-cu124"
+    torch: "2.5.1"
+    cuda: "cu124"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      mamba-ssm: "2.2.4"
+      causal-conv1d: "1.5.0"
+      torch: "2.5.1"
+    install_notes: "pip install mamba-ssm==2.2.4 causal-conv1d==1.5.0"
+
+  - name: "mamba-ssm-1.2.2-torch2.1-cu121"
+    torch: "2.1.0"
+    cuda: "cu121"
+    python: ["3.10", "3.11"]
+    packages:
+      mamba-ssm: "1.2.2"
+      causal-conv1d: "1.2.0"
+      torch: "2.1.0"
+    install_notes: "pip install mamba-ssm==1.2.2 causal-conv1d==1.2.0"
+    notes: "Legacy mamba version for older projects"
+
+  # ── DeepSpeed ───────────────────────────────────────────────
+  - name: "deepspeed-0.15.4-torch2.5"
+    torch: "2.5.1"
+    cuda: "cu121"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      deepspeed: "0.15.4"
+      torch: "2.5.1"
+    install_notes: "pip install deepspeed==0.15.4"
+    notes: "DeepSpeed compiles CUDA ops on first use (JIT)"
+
+  - name: "deepspeed-0.14.5-torch2.4"
+    torch: "2.4.0"
+    cuda: "cu121"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      deepspeed: "0.14.5"
+      torch: "2.4.0"
+    install_notes: "pip install deepspeed==0.14.5"
+
+  - name: "deepspeed-0.12.6-torch2.1"
+    torch: "2.1.0"
+    cuda: "cu121"
+    python: ["3.10", "3.11"]
+    packages:
+      deepspeed: "0.12.6"
+      torch: "2.1.0"
+    install_notes: "pip install deepspeed==0.12.6"
+
+  # ── xformers ────────────────────────────────────────────────
+  - name: "xformers-0.0.28.post3-torch2.5-cu121"
+    torch: "2.5.1"
+    cuda: "cu121"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      xformers: "0.0.28.post3"
+      torch: "2.5.1"
+    install_notes: "pip install xformers==0.0.28.post3 --index-url https://download.pytorch.org/whl/cu121"
+
+  - name: "xformers-0.0.27.post2-torch2.4-cu121"
+    torch: "2.4.0"
+    cuda: "cu121"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      xformers: "0.0.27.post2"
+      torch: "2.4.0"
+    install_notes: "pip install xformers==0.0.27.post2 --index-url https://download.pytorch.org/whl/cu121"
+
+  # ── bitsandbytes ────────────────────────────────────────────
+  - name: "bitsandbytes-0.44.1-torch2.5"
+    torch: "2.5.1"
+    cuda: "cu121"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      bitsandbytes: "0.44.1"
+      torch: "2.5.1"
+    install_notes: "pip install bitsandbytes==0.44.1"
+    notes: "Pure pip install since 0.41.0+"
+
+  - name: "bitsandbytes-0.43.3-torch2.4"
+    torch: "2.4.0"
+    cuda: "cu121"
+    python: ["3.10", "3.11", "3.12"]
+    packages:
+      bitsandbytes: "0.43.3"
+      torch: "2.4.0"
+    install_notes: "pip install bitsandbytes==0.43.3"
